@@ -11,3 +11,7 @@ run: Gomoku
 debug:
 	lldb Gomoku
 
+.PHONY: clean
+clean:
+	rm Gomoku
+
