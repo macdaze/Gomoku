@@ -38,9 +38,9 @@ void draw_game_board(State game_board[19][19], State turn) {
                    break;
            }
        }
-        switch (game_board[y][19]) {        // XXX なぜか座標jjだけ、初期状態でなんの意思も置かれてない　なんで〜？
+        switch (game_board[y][19]) {        // XXX なぜか座標jjだけ、初期状態でなんの石も置かれてない　なんで〜？
            case State::blank:
-                cout << "+" <<endl;
+                cout << "+" << endl;
                 break;
 
            case State::white:
@@ -382,7 +382,9 @@ int main() {
         for (int x = 0; x < 19; ++x) {
             game_board[y][x] = State::blank;
         }
-    }                                           // ↑ここまで
+    }
+    game_board[19][19] = State::blank;          // ↑ここまで
+
 
     State turn = State::black;    // 最初は黒手番に設定
     State winner = State::blank;  //　試合を開始した時点では勝者は未定
@@ -393,10 +395,11 @@ int main() {
         board_vector last_move = wait_user_move(game_board, turn);
 
         winner = check_winner(game_board, turn, last_move);
+        if (winner != State::blank) {
+            break;
+        }
 
-        draw_game_board(game_board, turn);
-
-        switch (turn) {                     // XXX なーぜか最初だけBlack turnが連続して出てしまう
+        switch (turn) {
             case State::white:
                 turn = State::black;
                 break;
@@ -405,6 +408,8 @@ int main() {
                 turn = State::white;
                 break;
         }
+
+        draw_game_board(game_board, turn);
 
     }
      if (winner == State::white) {
