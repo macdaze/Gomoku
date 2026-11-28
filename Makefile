@@ -1,11 +1,11 @@
 SHELL := /bin/zsh
 
-Gomoku: main.cpp Makefile
-	time clang++ -Wextra main.cpp -o Gomoku
+Gomoku: main.cpp gomoku.hpp Makefile
+	time mpicxx main.cpp -o Gomoku
 
 .PHONY: run
 run: Gomoku
-	./Gomoku
+	mpirun -np 1 Gomoku
 
 .PHONY: debug
 debug:
