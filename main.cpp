@@ -103,13 +103,18 @@ void check_winner(Gomoku &game, board_vector last_move) {
     board_vector search_position;
 
     int consecutive_stones = 0;
-    for (int i = 0; i < 5; ++i) {
-        for (int j = 0; j < 5; ++j) {
+    for (int i = 0; i <= 5; ++i) {
+        for (int j = 0; j <= 5; ++j) {
             search_position.x = last_move.x - j + i;
             search_position.y = last_move.y - j + i;
+            if (search_position.x < 0 || search_position.x > 18 ||
+                search_position.y < 0 || search_position.y > 18) {
+                goto first_search_end;
+            }
             if (game.get_stone(search_position) == game.get_turn()) {
                 ++consecutive_stones;
             }
+            first_search_end:
         }
         if (consecutive_stones == 5) {
             search_winner = game.get_turn();
@@ -119,13 +124,18 @@ void check_winner(Gomoku &game, board_vector last_move) {
         consecutive_stones = 0;
     }
 
-    for (int i = 0; i < 5; ++i) {
-        for (int j = 0; j < 5; ++j) {
+    for (int i = 0; i <= 5; ++i) {
+        for (int j = 0; j <= 5; ++j) {
             search_position.x = last_move.x;
             search_position.y = last_move.y - j + i;
+            if (search_position.x < 0 || search_position.x > 18 ||
+                search_position.y < 0 || search_position.y > 18) {
+                goto second_search_end;
+            }
             if (game.get_stone(search_position) == game.get_turn()) {
                 ++consecutive_stones;
             }
+            second_search_end:
         }
         if (consecutive_stones == 5) {
             search_winner = game.get_turn();
@@ -135,13 +145,18 @@ void check_winner(Gomoku &game, board_vector last_move) {
         consecutive_stones = 0;
     }
 
-    for (int i = 0; i < 5; ++i) {
-        for (int j = 0; j < 5; ++j) {
+    for (int i = 0; i <= 5; ++i) {
+        for (int j = 0; j <= 5; ++j) {
             search_position.x = last_move.x + j - i;
             search_position.y = last_move.y + j - i;
+            if (search_position.x < 0 || search_position.x > 18 ||
+                search_position.y < 0 || search_position.y > 18) {
+                goto third_search_end;
+            }
             if (game.get_stone(search_position) == game.get_turn()) {
                 ++consecutive_stones;
             }
+            third_search_end:
         }
         if (consecutive_stones == 5) {
             search_winner = game.get_turn();
@@ -151,13 +166,18 @@ void check_winner(Gomoku &game, board_vector last_move) {
         consecutive_stones = 0;
     }
 
-    for (int i = 0; i < 5; ++i) {
-        for (int j = 0; j < 5; ++j) {
+    for (int i = 0; i <= 5; ++i) {
+        for (int j = 0; j <= 5; ++j) {
             search_position.x = last_move.x + j - i;
             search_position.y = last_move.y;
+            if (search_position.x < 0 || search_position.x > 18 ||
+                search_position.y < 0 || search_position.y > 18) {
+                goto fourth_search_end;
+            }
             if (game.get_stone(search_position) == game.get_turn()) {
                 ++consecutive_stones;
             }
+            fourth_search_end:
         }
         if (consecutive_stones == 5) {
             search_winner = game.get_turn();
@@ -187,6 +207,9 @@ int main() {
 
         draw_game_board(game);
     }
+
+    draw_game_board(game);
+
     if (game.get_winner() == State::white) {
         cout << endl << endl;
         cout << R"(__        ___     _ _        __        ___       _)" << endl;
@@ -201,9 +224,10 @@ int main() {
         cout << R"(| __ )| | __ _  ___| | __ \ \      / (_)_ __ | |)" << endl;
         cout << R"(|  _ \| |/ _` |/ __| |/ /  \ \ /\ / /| | '_ \| |)" << endl;
         cout << R"(| |_) | | (_| | (__|   <    \ V  V / | | | | |_|)" << endl;
-        cout << R"(|____/|_|\__,_|\___|_|\_\    \_/\_/  |_|_| |_(_)" << endl;
+        cout << R"(|____/|_|\__,_|\___|_|\_\    \_/\_/  |_|_| |_(_))" << endl;
         cout << endl << endl;
     }
 
     exit(EXIT_SUCCESS);
+
 }
