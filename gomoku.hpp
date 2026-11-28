@@ -246,6 +246,9 @@ void Gomoku::change_turn() {
         case (State::white):
             this->turn = State::black;
             break;
+
+        default:
+            exit(EXIT_FAILURE);
     }
 }
 

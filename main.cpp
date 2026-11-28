@@ -105,7 +105,7 @@ void check_winner(Gomoku &game, board_vector last_move) {
     int consecutive_stones = 0;
     for (int i = 0; i <= 5; ++i) {
         for (int j = 0; j <= 5; ++j) {
-            search_position.x = last_move.x - j + i;
+            search_position.x = last_move.x + j - i;
             search_position.y = last_move.y - j + i;
             if (search_position.x < 0 || search_position.x > 18 ||
                 search_position.y < 0 || search_position.y > 18) {
