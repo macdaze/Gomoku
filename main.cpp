@@ -3,14 +3,12 @@
 #include <mpi.h>
 #include "gomoku.hpp"
 
-using namespace std;
-
 void draw_game_board(Gomoku &game) {
-    cout << endl;
+    std::cout << std::endl;
 
-    cout << "    1 2 3 4 5 6 7 8 9 a b c d e f g h i j";
+    std::cout << "    1 2 3 4 5 6 7 8 9 a b c d e f g h i j";
 
-    cout << endl;
+    std::cout << std::endl;
 
     const char y_scale[19] = {
         '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'
@@ -20,21 +18,21 @@ void draw_game_board(Gomoku &game) {
 
     for (int y = 0; y < 19; ++y) {
         //　このループで、19路盤を描画
-        cout << "  " << y_scale[y] << " ";
+        std::cout << "  " << y_scale[y] << " ";
         for (int x = 0; x < 18; ++x) {
             stone_position.x = x;
             stone_position.y = y;
             switch (game.get_stone(stone_position)) {
                 case State::blank:
-                    cout << "+-";
+                    std::cout << "+-";
                     break;
 
                 case State::white:
-                    cout << "●-";
+                    std::cout << "●-";
                     break;
 
                 case State::black:
-                    cout << "○-";
+                    std::cout << "○-";
                     break;
             }
         }
@@ -42,28 +40,28 @@ void draw_game_board(Gomoku &game) {
         switch (game.get_stone(stone_position)) {
             // XXX なぜか座標jjだけ、初期状態で黒石が置かれてる　なんで〜？
             case State::blank:
-                cout << "+" << endl;
+                std::cout << "+" << std::endl;
                 break;
 
             case State::white:
-                cout << "○" << endl;
+                std::cout << "○" << std::endl;
                 break;
 
             case State::black:
-                cout << "●" << endl;
+                std::cout << "●" << std::endl;
                 break;
         }
     }
 
-    cout << endl;
+    std::cout << std::endl;
 
     switch (game.get_turn()) {
         case State::white:
-            cout << "  White Turn" << endl;
+            std::cout << "  White Turn" << std::endl;
             break;
 
         case State::black:
-            cout << "  Black Turn" << endl;
+            std::cout << "  Black Turn" << std::endl;
             break;
     }
 }
@@ -71,19 +69,19 @@ void draw_game_board(Gomoku &game) {
 board_vector wait_user_move(Gomoku &game) {
 enter_coordinate:
 
-    cout << "  X-coordinate:";
+    std::cout << "  X-coordinate:";
     char x_coordinate;
-    cin >> x_coordinate;
+    std::cin >> x_coordinate;
     if (x_coordinate == 'q') {
-       cout << endl << endl << "                 Goodbye!" << endl << endl;
+       std::cout << std::endl << std::endl << "                 Goodbye!" << std::endl << std::endl;
         exit(EXIT_SUCCESS);
     }
 
-    cout << "  Y-coordinate:";
+    std::cout << "  Y-coordinate:";
     char y_coordinate;
-    cin >> y_coordinate;
+    std::cin >> y_coordinate;
     if (y_coordinate == 'q') {
-        cout << endl << endl << "                 Goodbye!" << endl << endl;
+        std::cout << std::endl << std::endl << "                 Goodbye!" << std::endl << std::endl;
         exit(EXIT_SUCCESS);
     }
 
@@ -211,21 +209,21 @@ int main() {
     draw_game_board(game);
 
     if (game.get_winner() == State::white) {
-        cout << endl << endl;
-        cout << R"(__        ___     _ _        __        ___       _)" << endl;
-        cout << R"(\ \      / / |__ (_) |_ ___  \ \      / (_)_ __ | |)" << endl;
-        cout << R"( \ \ /\ / /| '_ \| | __/ _ \  \ \ /\ / /| | '_ \| |)" << endl;
-        cout << R"(  \ V  V / | | | | | ||  __/   \ V  V / | | | | |_|)" << endl;
-        cout << R"(   \_/\_/  |_| |_|_|\__\___|    \_/\_/  |_|_| |_(_))" << endl;
-        cout << endl << endl;
+        std::cout << std::endl << std::endl;
+        std::cout << R"(__        ___     _ _        __        ___       _)" << std::endl;
+        std::cout << R"(\ \      / / |__ (_) |_ ___  \ \      / (_)_ __ | |)" << std::endl;
+        std::cout << R"( \ \ /\ / /| '_ \| | __/ _ \  \ \ /\ / /| | '_ \| |)" << std::endl;
+        std::cout << R"(  \ V  V / | | | | | ||  __/   \ V  V / | | | | |_|)" << std::endl;
+        std::cout << R"(   \_/\_/  |_| |_|_|\__\___|    \_/\_/  |_|_| |_(_))" << std::endl;
+        std::cout << std::endl << std::endl;
     } else if (game.get_winner() == State::black) {
-        cout << endl << endl;
-        cout << R"( ____  _            _     __        ___       _)" << endl;
-        cout << R"(| __ )| | __ _  ___| | __ \ \      / (_)_ __ | |)" << endl;
-        cout << R"(|  _ \| |/ _` |/ __| |/ /  \ \ /\ / /| | '_ \| |)" << endl;
-        cout << R"(| |_) | | (_| | (__|   <    \ V  V / | | | | |_|)" << endl;
-        cout << R"(|____/|_|\__,_|\___|_|\_\    \_/\_/  |_|_| |_(_))" << endl;
-        cout << endl << endl;
+        std::cout << std::endl << std::endl;
+        std::cout << R"( ____  _            _     __        ___       _)" << std::endl;
+        std::cout << R"(| __ )| | __ _  ___| | __ \ \      / (_)_ __ | |)" << std::endl;
+        std::cout << R"(|  _ \| |/ _` |/ __| |/ /  \ \ /\ / /| | '_ \| |)" << std::endl;
+        std::cout << R"(| |_) | | (_| | (__|   <    \ V  V / | | | | |_|)" << std::endl;
+        std::cout << R"(|____/|_|\__,_|\___|_|\_\    \_/\_/  |_|_| |_(_))" << std::endl;
+        std::cout << std::endl << std::endl;
     }
 
     exit(EXIT_SUCCESS);

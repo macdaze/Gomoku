@@ -248,7 +248,7 @@ void Gomoku::change_turn() {
             break;
 
         default:
-            exit(EXIT_FAILURE);
+            std::exit(EXIT_FAILURE);
     }
 }
 
@@ -257,3 +257,4 @@ void draw_game_board(Gomoku &game);
 board_vector get_board_vector(State game_board[19][19]);
 
 void check_winner(State game_board[19][19]);
+
