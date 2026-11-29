@@ -254,7 +254,9 @@ void Gomoku::change_turn() {
 
 void draw_game_board(Gomoku &game);
 
-board_vector get_board_vector(State game_board[19][19]);
-
 void check_winner(State game_board[19][19]);
+
+board_vector wait_user_move(Gomoku &game);
+
+board_vector quick_decision(Gomoku &game);
 

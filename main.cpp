@@ -2,6 +2,7 @@
 #include <iostream>
 #include <mpi.h>
 #include "gomoku.hpp"
+#include "bot.cpp"
 
 void draw_game_board(Gomoku &game) {
     std::cout << std::endl;
