@@ -1,8 +1,9 @@
 #include <stdio.h>
+#include <cstdlib>
 #include <iostream>
 #include <mpi.h>
 #include "gomoku.hpp"
-#include "bot.cpp"
+#include "search.hpp"
 
 void draw_game_board(Gomoku &game) {
     std::cout << std::endl;
