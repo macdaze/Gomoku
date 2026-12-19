@@ -75,7 +75,7 @@ enter_coordinate:
     char x_coordinate;
     std::cin >> x_coordinate;
     if (x_coordinate == 'q') {
-       std::cout << std::endl << std::endl << "                 Goodbye!" << std::endl << std::endl;
+        std::cout << std::endl << std::endl << "                 Goodbye!" << std::endl << std::endl;
         exit(EXIT_SUCCESS);
     }
 
@@ -88,7 +88,7 @@ enter_coordinate:
     }
 
     board_vector last_move;
-    last_move = game.set_stone(x_coordinate, y_coordinate);
+    last_move = game.char_set_stone(x_coordinate, y_coordinate);
 
     if (last_move.x == -1 || last_move.y == -1) {
         goto enter_coordinate;
@@ -114,7 +114,8 @@ void check_winner(Gomoku &game, board_vector last_move) {
             if (game.get_stone(search_position) == game.get_turn()) {
                 ++consecutive_stones;
             }
-            first_search_end:
+        first_search_end:
+
         }
         if (consecutive_stones == 5) {
             search_winner = game.get_turn();
@@ -135,7 +136,8 @@ void check_winner(Gomoku &game, board_vector last_move) {
             if (game.get_stone(search_position) == game.get_turn()) {
                 ++consecutive_stones;
             }
-            second_search_end:
+        second_search_end:
+
         }
         if (consecutive_stones == 5) {
             search_winner = game.get_turn();
@@ -156,7 +158,8 @@ void check_winner(Gomoku &game, board_vector last_move) {
             if (game.get_stone(search_position) == game.get_turn()) {
                 ++consecutive_stones;
             }
-            third_search_end:
+        third_search_end:
+
         }
         if (consecutive_stones == 5) {
             search_winner = game.get_turn();
@@ -177,7 +180,8 @@ void check_winner(Gomoku &game, board_vector last_move) {
             if (game.get_stone(search_position) == game.get_turn()) {
                 ++consecutive_stones;
             }
-            fourth_search_end:
+        fourth_search_end:
+
         }
         if (consecutive_stones == 5) {
             search_winner = game.get_turn();
@@ -190,44 +194,129 @@ void check_winner(Gomoku &game, board_vector last_move) {
 
 
 int main() {
-    State first_turn_color = State::black;
-    Gomoku game(first_turn_color);
+    std::cout << "Which do you want to play against other players or play against bots?" << std::endl;
+    std::cout << "Play against other players to type H" << std::endl;
+    std::cout << "Play against bots to type B" << std::endl;
+    std::cout << "Close this CLI application to q" << std::endl;
+    char play_style;
+    std::cin >> play_style;
 
-    draw_game_board(game); // 碁盤を描画
+    switch (play_style) {
+        case 'H': {
+            State first_turn_color = State::black;
+            Gomoku game(first_turn_color);
 
-    while (game.get_winner() == State::blank) {
-        board_vector last_move = wait_user_move(game);
+            draw_game_board(game); // 碁盤を描画
 
-        check_winner(game, last_move);
-        if (game.get_winner() != State::blank) {
+            while (game.get_winner() == State::blank) {
+                board_vector last_move = wait_user_move(game);
+
+                check_winner(game, last_move);
+                if (game.get_winner() != State::blank) {
+                    break;
+                }
+
+                game.change_turn();
+
+                draw_game_board(game);
+            }
+
+            draw_game_board(game);
+
+            if (game.get_winner() == State::white) {
+                std::cout << std::endl << std::endl;
+                std::cout << R"(__        ___     _ _        __        ___       _)" << std::endl;
+                std::cout << R"(\ \      / / |__ (_) |_ ___  \ \      / (_)_ __ | |)" << std::endl;
+                std::cout << R"( \ \ /\ / /| '_ \| | __/ _ \  \ \ /\ / /| | '_ \| |)" << std::endl;
+                std::cout << R"(  \ V  V / | | | | | ||  __/   \ V  V / | | | | |_|)" << std::endl;
+                std::cout << R"(   \_/\_/  |_| |_|_|\__\___|    \_/\_/  |_|_| |_(_))" << std::endl;
+                std::cout << std::endl << std::endl;
+            } else if (game.get_winner() == State::black) {
+                std::cout << std::endl << std::endl;
+                std::cout << R"( ____  _            _     __        ___       _)" << std::endl;
+                std::cout << R"(| __ )| | __ _  ___| | __ \ \      / (_)_ __ | |)" << std::endl;
+                std::cout << R"(|  _ \| |/ _` |/ __| |/ /  \ \ /\ / /| | '_ \| |)" << std::endl;
+                std::cout << R"(| |_) | | (_| | (__|   <    \ V  V / | | | | |_|)" << std::endl;
+                std::cout << R"(|____/|_|\__,_|\___|_|\_\    \_/\_/  |_|_| |_(_))" << std::endl;
+                std::cout << std::endl << std::endl;
+            }
             break;
         }
 
-        game.change_turn();
+        case 'B': {
+            Gomoku bot_game{State::black};
 
-        draw_game_board(game);
-    }
+            draw_game_board(bot_game);
 
-    draw_game_board(game);
+            while (bot_game.get_winner() == State::blank) {
+               board_vector last_move = wait_user_move(bot_game);
 
-    if (game.get_winner() == State::white) {
-        std::cout << std::endl << std::endl;
-        std::cout << R"(__        ___     _ _        __        ___       _)" << std::endl;
-        std::cout << R"(\ \      / / |__ (_) |_ ___  \ \      / (_)_ __ | |)" << std::endl;
-        std::cout << R"( \ \ /\ / /| '_ \| | __/ _ \  \ \ /\ / /| | '_ \| |)" << std::endl;
-        std::cout << R"(  \ V  V / | | | | | ||  __/   \ V  V / | | | | |_|)" << std::endl;
-        std::cout << R"(   \_/\_/  |_| |_|_|\__\___|    \_/\_/  |_|_| |_(_))" << std::endl;
-        std::cout << std::endl << std::endl;
-    } else if (game.get_winner() == State::black) {
-        std::cout << std::endl << std::endl;
-        std::cout << R"( ____  _            _     __        ___       _)" << std::endl;
-        std::cout << R"(| __ )| | __ _  ___| | __ \ \      / (_)_ __ | |)" << std::endl;
-        std::cout << R"(|  _ \| |/ _` |/ __| |/ /  \ \ /\ / /| | '_ \| |)" << std::endl;
-        std::cout << R"(| |_) | | (_| | (__|   <    \ V  V / | | | | |_|)" << std::endl;
-        std::cout << R"(|____/|_|\__,_|\___|_|\_\    \_/\_/  |_|_| |_(_))" << std::endl;
-        std::cout << std::endl << std::endl;
+                check_winner(bot_game, last_move);
+                if (bot_game.get_winner() != State::blank) {
+                    break;
+                }
+
+                bot_game.change_turn();
+
+                draw_game_board(bot_game);
+
+                decided_position quick = quick_decision(bot_game);
+                decided_position mcts = MCTS_search(bot_game);
+
+                if (quick.priority > mcts.priority) {
+                    bot_game.set_stone(quick.x, quick.y);
+                    last_move.x = quick.x;
+                    last_move.y = quick.y;
+                } else {
+                    bot_game.set_stone(mcts.x, mcts.y);
+                    last_move.x = mcts.x;
+                    last_move.y = mcts.y;
+                }
+
+                bot_game.change_turn();
+
+                draw_game_board(bot_game);
+
+                check_winner(bot_game, last_move);
+
+                if (bot_game.get_winner() != State::blank) {
+                    break;
+                }
+            }
+
+            draw_game_board(bot_game);
+
+            if (bot_game.get_winner() == State::black) {
+                std::cout << std::endl << std::endl;
+                std::cout << R"(__   __           __        ___       _)" << std::endl;
+                std::cout << R"(\ \ / /__  _   _  \ \      / (_)_ __ | |)" << std::endl;
+                std::cout << R"( \ V / _ \| | | |  \ \ /\ / /| | '_ \| |)" << std::endl;
+                std::cout << R"(  | | (_) | |_| |   \ V  V / | | | | |_|)" << std::endl;
+                std::cout << R"(  |_|\___/ \__,_|    \_/\_/  |_|_| |_(_))" << std::endl;
+                std::cout << std::endl << std::endl;
+            } else if (bot_game.get_winner() == State::white) {
+                std::cout << std::endl << std::endl;
+                std::cout << R"( ____        _    __        ___       _)" << std::endl;
+                std::cout << R"(| __ )  ___ | |_  \ \      / (_)_ __ | |)" << std::endl;
+                std::cout << R"(|  _ \ / _ \| __|  \ \ /\ / /| | '_ \| |)" << std::endl;
+                std::cout << R"(| |_) | (_) | |_    \ V  V / | | | | |_|)" << std::endl;
+                std::cout << R"(|____/ \___/ \__|    \_/\_/  |_|_| |_(_))" << std::endl;
+                std::cout << std::endl << std::endl;
+                std::cout << R"(＿人人人人人人人人人人人人人人人人人人人人人＿)" << std::endl;
+                std::cout << R"(＞　君は、macdazeのアルゴリズムに敗れたのだ　＜)" << std::endl;
+                std::cout << R"(￣Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^Y^￣)" << std::endl;
+            }
+            break;
+        }
+
+        case 'q': {
+            break;
+        }
+
+        default : {
+            break;
+        }
     }
 
     exit(EXIT_SUCCESS);
-
 }

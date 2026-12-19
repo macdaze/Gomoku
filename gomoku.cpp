@@ -15,7 +15,7 @@ State Gomoku::get_stone(board_vector board_vector) {
     return stone_color;
 }
 
-board_vector Gomoku::set_stone(char x, char y) {
+board_vector Gomoku::char_set_stone(char x, char y) {
     int x_coordinate;
     int y_coordinate;
 
@@ -198,6 +198,15 @@ board_vector Gomoku::set_stone(char x, char y) {
     last_move.x = x_coordinate;
     last_move.y = y_coordinate;
     return last_move;
+}
+
+void Gomoku::set_stone(int x, int y) {
+    int x_coordinate;
+    int y_coordinate;
+
+    if (this->game_board[y_coordinate][x_coordinate] == State::blank) {
+        this->game_board[y_coordinate][x_coordinate] = this->turn;
+    }
 }
 
 void Gomoku::change_turn() {

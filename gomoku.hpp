@@ -22,7 +22,9 @@ private:
 public:
     Gomoku(State first_turn);
 
-    board_vector set_stone(char x, char y);
+    board_vector char_set_stone(char x, char y);
+
+    void set_stone(int x, int y);
 
     State get_stone(board_vector board_vector);
 
