@@ -38,9 +38,8 @@ void draw_game_board(Gomoku &game) {
                     break;
             }
         }
-        stone_position.x = 19;
+        stone_position.x = 18;
         switch (game.get_stone(stone_position)) {
-            // XXX なぜか座標jjだけ、初期状態で黒石が置かれてる　なんで〜？
             case State::blank:
                 std::cout << "+" << std::endl;
                 break;
