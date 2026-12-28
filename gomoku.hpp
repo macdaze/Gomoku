@@ -19,6 +19,8 @@ private:
 
     State winner;
 
+    board_vector last_move;
+
 public:
     Gomoku(State first_turn);
 

@@ -192,11 +192,17 @@ board_vector Gomoku::char_set_stone(char x, char y) {
 
     if (this->game_board[y_coordinate][x_coordinate] == State::blank) {
         this->game_board[y_coordinate][x_coordinate] = this->turn;
+    } else {
+        board_vector last_move;
+        last_move.x = -1;
+        last_move.y = -1;
+        return last_move;
     }
 
     board_vector last_move;
     last_move.x = x_coordinate;
     last_move.y = y_coordinate;
+    this->last_move = last_move;
     return last_move;
 }
 
@@ -206,6 +212,8 @@ void Gomoku::set_stone(int x, int y) {
 
     if (this->game_board[y_coordinate][x_coordinate] == State::blank) {
         this->game_board[y_coordinate][x_coordinate] = this->turn;
+        this->last_move.x = x_coordinate;
+        this->last_move.y = y_coordinate;
     }
 }
 
